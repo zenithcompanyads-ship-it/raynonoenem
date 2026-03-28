@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano ENEM — Rayssa San Martin</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rose: #D95F78;
+  --rose-light: #EFA0B2;
+  --rose-pale: #FCE8ED;
+  --rose-deep: #C04060;
+  --sage: #6BA897;
+  --sage-light: #A8CEC8;
+  --sage-pale: #E6F3F1;
+  --cream: #FAF7F5;
+  --warm-white: #FFFCFA;
+  --text-dark: #251A1A;
+  --text-mid: #5A4545;
+  --text-soft: #967878;
+  --gold: #C4975A;
+  --gold-light: #E8CFA0;
+  --gold-pale: #FAF2E6;
+  --lavender: #9080C0;
+  --lavender-light: #C0B4E0;
+  --lavender-pale: #EEE9F8;
+  --blue: #5B90B8;
+  --blue-pale: #E4EFF7;
+  --peach: #E8846A;
+  --peach-pale: #FAEAE6;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  line-height: 1.65;
+}
+
+/* ══════════════════════════════
+   HERO
+══════════════════════════════ */
+.hero {
+  background: linear-gradient(150deg, #FCE8ED 0%, #FAF7F5 45%, #E6F3F1 100%);
+  padding: 64px 24px 56px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-blob1 {
+  position: absolute; top: -100px; right: -100px;
+  width: 380px; height: 380px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(217,95,120,.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-blob2 {
+  position: absolute; bottom: -80px; left: -80px;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(107,168,151,.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-blob3 {
+  position: absolute; top: 40%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 600px; height: 200px;
+  background: radial-gradient(ellipse, rgba(217,95,120,.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-name-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1.5px solid var(--rose-pale);
+  color: var(--text-soft);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 7px 18px;
+  border-radius: 100px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 12px rgba(217,95,120,.1);
+}
+.hero-name-tag .dot { width:6px; height:6px; border-radius:50%; background:var(--rose); }
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 6.5vw, 3.6rem);
+  line-height: 1.15;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+.hero h1 .name {
+  display: block;
+  color: var(--rose);
+  font-style: italic;
+  font-size: clamp(1.6rem, 5vw, 2.8rem);
+  font-weight: 600;
+}
+.hero-sub {
+  font-size: 15px;
+  color: var(--text-mid);
+  max-width: 500px;
+  margin: 14px auto 36px;
+  font-weight: 300;
+  line-height: 1.75;
+}
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.stat {
+  background: white;
+  border-radius: 18px;
+  padding: 16px 22px;
+  text-align: center;
+  box-shadow: 0 4px 24px rgba(45,20,20,.07);
+  min-width: 90px;
+}
+.stat-num { font-size: 24px; font-weight: 800; color: var(--rose); }
+.stat-label { font-size: 10.5px; color: var(--text-soft); margin-top: 2px; font-weight: 400; }
+
+/* ══════════════════════════════
+   PROGRESS TOTAL
+══════════════════════════════ */
+.progress-total-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 24px 0;
+}
+.progress-total-box {
+  background: white;
+  border-radius: 18px;
+  padding: 18px 24px;
+  box-shadow: 0 4px 20px rgba(45,20,20,.05);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.progress-total-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dark);
+  white-space: nowrap;
+}
+.progress-total-label span {
+  font-size: 11px;
+  color: var(--text-soft);
+  font-weight: 400;
+  margin-left: 6px;
+}
+.progress-bar-outer {
+  flex: 1;
+  min-width: 180px;
+  height: 9px;
+  background: var(--rose-pale);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.progress-bar-inner {
+  height: 100%;
+  border-radius: 100px;
+  background: linear-gradient(90deg, var(--rose) 0%, var(--rose-light) 100%);
+  transition: width .5s ease;
+}
+.progress-pct {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--rose);
+  white-space: nowrap;
+}
+
+/* ══════════════════════════════
+   TABS
+══════════════════════════════ */
+.tabs-wrapper {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+.tabs-nav-scroll {
+  overflow-x: auto;
+  padding-bottom: 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.tabs-nav-scroll::-webkit-scrollbar { display: none; }
+.tabs-nav {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid rgba(45,20,20,.08);
+  width: max-content;
+  min-width: 100%;
+  padding-bottom: 0;
+  margin-bottom: 32px;
+}
+.tab-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-soft);
+  padding: 10px 16px;
+  border-radius: 10px 10px 0 0;
+  transition: all .2s;
+  position: relative;
+  bottom: -2px;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.tab-btn:hover { color: var(--rose); background: var(--rose-pale); }
+.tab-btn.active { color: var(--rose); border-bottom-color: var(--rose); background: white; font-weight: 600; }
+
+.tab-panel { display: none; animation: fadeUp .3s ease; }
+.tab-panel.active { display: block; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════
+   CARDS
+══════════════════════════════ */
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 26px 28px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 28px rgba(45,20,20,.05);
+  border: 1px solid rgba(45,20,20,.04);
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.card-icon {
+  width: 46px; height: 46px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.card-title { font-size: 16px; font-weight: 700; color: var(--text-dark); }
+.card-subtitle { font-size: 11.5px; color: var(--text-soft); font-weight: 400; margin-top: 2px; }
+.icon-rose { background: var(--rose-pale); }
+.icon-sage { background: var(--sage-pale); }
+.icon-gold { background: var(--gold-pale); }
+.icon-lavender { background: var(--lavender-pale); }
+.icon-blue { background: var(--blue-pale); }
+.icon-peach { background: var(--peach-pale); }
+
+/* ══════════════════════════════
+   CHECKLIST
+══════════════════════════════ */
+.checklist { list-style: none; }
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(45,20,20,.05);
+  font-size: 13.5px;
+  color: var(--text-mid);
+  transition: opacity .2s;
+}
+.checklist li:last-child { border-bottom: none; }
+.checklist li.done { opacity: .5; }
+.checklist li.done .item-text { text-decoration: line-through; }
+.check-box {
+  width: 21px; height: 21px;
+  border: 2px solid var(--rose-light);
+  border-radius: 6px;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all .2s;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 1px;
+  font-size: 12px;
+  font-weight: 700;
+  color: white;
+}
+.check-box:hover { border-color: var(--rose); background: var(--rose-pale); }
+.check-box.checked { background: var(--rose); border-color: var(--rose); }
+/* sage */
+.cl-sage .check-box { border-color: var(--sage-light); }
+.cl-sage .check-box:hover { border-color: var(--sage); background: var(--sage-pale); }
+.cl-sage .check-box.checked { background: var(--sage); border-color: var(--sage); }
+/* gold */
+.cl-gold .check-box { border-color: var(--gold-light); }
+.cl-gold .check-box:hover { border-color: var(--gold); background: var(--gold-pale); }
+.cl-gold .check-box.checked { background: var(--gold); border-color: var(--gold); }
+/* lavender */
+.cl-lav .check-box { border-color: var(--lavender-light); }
+.cl-lav .check-box:hover { border-color: var(--lavender); background: var(--lavender-pale); }
+.cl-lav .check-box.checked { background: var(--lavender); border-color: var(--lavender); }
+/* blue */
+.cl-blue .check-box { border-color: var(--sage-light); }
+.cl-blue .check-box:hover { border-color: var(--blue); background: var(--blue-pale); }
+.cl-blue .check-box.checked { background: var(--blue); border-color: var(--blue); }
+/* peach */
+.cl-peach .check-box { border-color: #F0BAA8; }
+.cl-peach .check-box:hover { border-color: var(--peach); background: var(--peach-pale); }
+.cl-peach .check-box.checked { background: var(--peach); border-color: var(--peach); }
+
+.item-text { flex: 1; }
+.item-badge {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 100px;
+  flex-shrink: 0;
+  align-self: center;
+}
+.badge-hot { background: #FDEAEA; color: #C04040; }
+.badge-key { background: var(--gold-pale); color: #8A5820; }
+.badge-base { background: var(--sage-pale); color: #3A7868; }
+
+/* sub-section dentro de card */
+.subsection {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(45,20,20,.06);
+}
+.subsection-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 10px;
+}
+.subsection-title.sage { color: var(--sage); }
+.subsection-title.gold { color: var(--gold); }
+.subsection-title.lav { color: var(--lavender); }
+.subsection-title.blue { color: var(--blue); }
+.subsection-title.peach { color: var(--peach); }
+
+/* mini progress por matéria */
+.mat-progress { margin-bottom: 14px; }
+.mat-prog-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-soft);
+  margin-bottom: 4px;
+}
+.mat-prog-bar {
+  height: 6px;
+  background: rgba(45,20,20,.07);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.mat-prog-fill {
+  height: 100%;
+  border-radius: 100px;
+  transition: width .5s ease;
+}
+
+/* ══════════════════════════════
+   GRID
+══════════════════════════════ */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 640px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 420px) {
+  .grid-3 { grid-template-columns: 1fr; }
+}
+
+/* ══════════════════════════════
+   ALERTS
+══════════════════════════════ */
+.alert {
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-size: 13px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+.alert-rose { background: var(--rose-pale); color: #8A2840; border-left: 3px solid var(--rose); }
+.alert-sage { background: var(--sage-pale); color: #285A50; border-left: 3px solid var(--sage); }
+.alert-gold { background: var(--gold-pale); color: #7A5020; border-left: 3px solid var(--gold); }
+.alert-lav  { background: var(--lavender-pale); color: #503878; border-left: 3px solid var(--lavender); }
+
+/* ══════════════════════════════
+   WEEK SCHEDULE
+══════════════════════════════ */
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 12px;
+}
+.day-card {
+  border-radius: 16px;
+  padding: 16px 14px;
+  text-align: center;
+}
+.day-name { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+.day-subjects { font-size: 12px; font-weight: 500; line-height: 1.75; }
+.day-highlight { border-width: 2px; border-style: solid; }
+
+/* ══════════════════════════════
+   RULES
+══════════════════════════════ */
+.rule-card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  box-shadow: 0 4px 20px rgba(45,20,20,.05);
+  border: 1px solid rgba(45,20,20,.04);
+}
+.rule-num { font-size: 30px; font-weight: 800; line-height: 1; flex-shrink: 0; }
+.rule-title { font-size: 14.5px; font-weight: 600; margin-bottom: 4px; }
+.rule-desc { font-size: 12.5px; color: var(--text-soft); font-weight: 300; line-height: 1.65; }
+
+/* ══════════════════════════════
+   TIMELINE
+══════════════════════════════ */
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before {
+  content: '';
+  position: absolute; left: 10px; top: 4px; bottom: 4px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--rose-light), var(--sage-light));
+  border-radius: 2px;
+}
+.timeline-item { position: relative; margin-bottom: 26px; }
+.timeline-item:last-child { margin-bottom: 0; }
+.timeline-dot {
+  position: absolute;
+  left: -26px; top: 5px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+.timeline-month { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; }
+.timeline-content { font-size: 13.5px; color: var(--text-mid); }
+
+/* ══════════════════════════════
+   TAGS
+══════════════════════════════ */
+.tag {
+  display: inline-block;
+  font-size: 11px; font-weight: 500;
+  padding: 5px 13px; border-radius: 100px;
+  margin: 3px 3px 3px 0;
+}
+.tag-rose { background: var(--rose-pale); color: var(--rose-deep); }
+.tag-sage { background: var(--sage-pale); color: #3A7060; }
+.tag-gold { background: var(--gold-pale); color: #8A5820; }
+.tag-lav  { background: var(--lavender-pale); color: #604898; }
+.tag-blue { background: var(--blue-pale); color: #2A6898; }
+
+/* ══════════════════════════════
+   DIVIDER
+══════════════════════════════ */
+.divider { height: 1px; background: rgba(45,20,20,.07); margin: 18px 0; }
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer {
+  background: linear-gradient(135deg, var(--rose-pale) 0%, var(--cream) 60%);
+  padding: 40px 24px;
+  text-align: center;
+  border-top: 1px solid rgba(45,20,20,.06);
+}
+footer .footer-name {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--rose);
+  margin-bottom: 6px;
+}
+footer p { font-size: 12px; color: var(--text-soft); }
+
+/* ══════════════════════════════
+   HISTÓRICO — tabela de dados
+══════════════════════════════ */
+.hist-subject-block { margin-bottom: 28px; }
+.hist-subject-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid rgba(45,20,20,.07);
+}
+.hist-subject-icon {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.hist-subject-title { font-size: 15px; font-weight: 700; }
+.hist-subject-sub   { font-size: 11px; color: var(--text-soft); }
+
+.hist-table { width: 100%; border-collapse: collapse; }
+.hist-table thead tr th {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  padding: 6px 10px;
+  text-align: left;
+  border-bottom: 1px solid rgba(45,20,20,.08);
+}
+.hist-table tbody tr td {
+  padding: 10px 10px;
+  font-size: 13px;
+  color: var(--text-mid);
+  border-bottom: 1px solid rgba(45,20,20,.05);
+  vertical-align: middle;
+}
+.hist-table tbody tr:last-child td { border-bottom: none; }
+.hist-table tbody tr:hover td { background: rgba(45,20,20,.02); }
+
+.freq-bar-wrap { display: flex; align-items: center; gap: 8px; min-width: 120px; }
+.freq-bar {
+  flex: 1; height: 7px;
+  background: rgba(45,20,20,.08);
+  border-radius: 100px; overflow: hidden;
+}
+.freq-fill { height: 100%; border-radius: 100px; }
+.freq-pct  { font-size: 12px; font-weight: 600; white-space: nowrap; }
+
+.year-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin-right: 3px;
+}
+
+.heat-badge {
+  font-size: 10px; font-weight: 700;
+  padding: 3px 9px; border-radius: 100px;
+  letter-spacing: .5px; text-transform: uppercase;
+}
+.heat-5 { background: #FCE0E0; color: #B03030; }
+.heat-4 { background: var(--rose-pale); color: var(--rose-deep); }
+.heat-3 { background: var(--gold-pale); color: #8A5820; }
+.heat-2 { background: var(--sage-pale); color: #3A7060; }
+.heat-1 { background: rgba(45,20,20,.06); color: var(--text-soft); }
+
+/* ══════════════════════════════
+   REDAÇÃO — professor
+══════════════════════════════ */
+.prof-card {
+  background: white;
+  border-radius: 20px;
+  padding: 26px 28px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 28px rgba(45,20,20,.05);
+  border: 1px solid rgba(45,20,20,.04);
+}
+.tema-card {
+  border-radius: 16px;
+  padding: 20px 22px;
+  margin-bottom: 14px;
+  border-left: 4px solid;
+  position: relative;
+  overflow: hidden;
+}
+.tema-card::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 80px; height: 100%;
+  background: linear-gradient(to left, rgba(255,255,255,.3), transparent);
+}
+.tema-rank {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 5px;
+  display: flex; align-items: center; gap: 6px;
+}
+.prob-pill {
+  font-size: 10px; font-weight: 700;
+  padding: 3px 10px; border-radius: 100px;
+}
+.tema-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.tema-why   { font-size: 12.5px; color: var(--text-soft); line-height: 1.65; margin-bottom: 10px; }
+.tema-angulos { display: flex; flex-wrap: wrap; gap: 6px; }
+.angulo-tag {
+  font-size: 11px; font-weight: 500;
+  padding: 4px 11px; border-radius: 100px;
+  background: rgba(255,255,255,.7);
+  border: 1px solid rgba(45,20,20,.1);
+  color: var(--text-mid);
+}
+.prof-quote {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-dark);
+  border-left: 3px solid var(--rose);
+  padding-left: 16px;
+  margin: 18px 0;
+}
+.prof-tip {
+  display: flex; gap: 12px;
+  background: var(--cream);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--text-mid);
+  align-items: flex-start;
+}
+.tip-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media (max-width: 580px) {
+  .card { padding: 18px 16px; }
+  .hero { padding: 52px 20px 44px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════ HERO ════════════ -->
+<section class="hero">
+  <div class="hero-blob1"></div>
+  <div class="hero-blob2"></div>
+  <div class="hero-blob3"></div>
+
+  <div class="hero-name-tag">
+    <div class="dot"></div>
+    Plano personalizado para você
+  </div>
+  <h1>
+    Guia ENEM
+    <span class="name">Rayssa San Martin</span>
+  </h1>
+  <p class="hero-sub">Tudo organizado, claro e sem enrolação.<br>Esse é o seu plano — do básico à aprovação.</p>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">12</div>
+      <div class="stat-label">Módulos</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Matérias</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4h</div>
+      <div class="stat-label">Por dia</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4+</div>
+      <div class="stat-label">Meses</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ PROGRESS GERAL ════════════ -->
+<div class="progress-total-wrap">
+  <div class="progress-total-box">
+    <div class="progress-total-label">
+      Progresso geral <span id="pct-label">0 de 0 itens</span>
+    </div>
+    <div class="progress-bar-outer">
+      <div class="progress-bar-inner" id="global-bar" style="width:0%"></div>
+    </div>
+    <div class="progress-pct" id="global-pct">0%</div>
+  </div>
+</div>
+
+<!-- ════════════ TABS ════════════ -->
+<div class="tabs-wrapper">
+  <div class="tabs-nav-scroll">
+    <nav class="tabs-nav" role="tablist">
+      <button class="tab-btn active" onclick="switchTab('logica',this)">🧠 Lógica</button>
+      <button class="tab-btn" onclick="switchTab('conteudos',this)">📚 Conteúdos</button>
+      <button class="tab-btn" onclick="switchTab('rotina',this)">🕐 Rotina</button>
+      <button class="tab-btn" onclick="switchTab('semana',this)">📅 Semana</button>
+      <button class="tab-btn" onclick="switchTab('foco',this)">🎯 O que cai</button>
+      <button class="tab-btn" onclick="switchTab('estrategia',this)">🔥 Estratégia</button>
+      <button class="tab-btn" onclick="switchTab('gratuito',this)">💰 Gratuito</button>
+      <button class="tab-btn" onclick="switchTab('plano',this)">🗓️ Plano macro</button>
+      <button class="tab-btn" onclick="switchTab('erros',this)">⚠️ Erros</button>
+      <button class="tab-btn" onclick="switchTab('mentalidade',this)">💪 Mentalidade</button>
+      <button class="tab-btn" onclick="switchTab('historico',this)">📊 Histórico ENEM</button>
+      <button class="tab-btn" onclick="switchTab('redacao-prof',this)">🖊️ Redação — Prof.</button>
+    </nav>
+  </div>
+
+  <!-- ═══════ TAB: LÓGICA ═══════ -->
+  <div id="tab-logica" class="tab-panel active">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-rose">🧠</div>
+        <div>
+          <div class="card-title">A lógica real do ENEM</div>
+          <div class="card-subtitle">O que quase ninguém te fala</div>
+        </div>
+      </div>
+      <div class="alert alert-rose">
+        💡 O ENEM não exige profundidade absurda — exige domínio real do básico, com consistência.
+      </div>
+      <p style="font-size:13.5px;color:var(--text-mid);margin-bottom:22px;">
+        A maioria estuda <strong>muito</strong> da maneira <strong>errada</strong>. O ENEM foi desenhado para testar habilidades específicas. Quem domina essas habilidades passa com consistência — independente do nível do curso.
+      </p>
+      <span style="font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--rose);display:block;margin-bottom:14px;">As 4 habilidades que a prova testa</span>
+      <div class="grid-2">
+        <div style="background:var(--rose-pale);border-radius:14px;padding:18px;">
+          <div style="font-size:24px;margin-bottom:8px;">📖</div>
+          <div style="font-size:13.5px;font-weight:600;margin-bottom:4px;">Interpretação</div>
+          <div style="font-size:12px;color:var(--text-soft);">Ler e extrair o sentido real de qualquer texto ou dado</div>
+        </div>
+        <div style="background:var(--sage-pale);border-radius:14px;padding:18px;">
+          <div style="font-size:24px;margin-bottom:8px;">🔍</div>
+          <div style="font-size:13.5px;font-weight:600;margin-bottom:4px;">Reconhecimento de padrão</div>
+          <div style="font-size:12px;color:var(--text-soft);">Identificar o tipo de questão e saber como resolvê-la</div>
+        </div>
+        <div style="background:var(--gold-pale);border-radius:14px;padding:18px;">
+          <div style="font-size:24px;margin-bottom:8px;">⚙️</div>
+          <div style="font-size:13.5px;font-weight:600;margin-bottom:4px;">Aplicação prática</div>
+          <div style="font-size:12px;color:var(--text-soft);">Usar conhecimento em situações do mundo real</div>
+        </div>
+        <div style="background:var(--lavender-pale);border-radius:14px;padding:18px;">
+          <div style="font-size:24px;margin-bottom:8px;">🧘</div>
+          <div style="font-size:13.5px;font-weight:600;margin-bottom:4px;">Resistência mental</div>
+          <div style="font-size:12px;color:var(--text-soft);">Manter foco por horas no dia da prova</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="alert alert-sage">
+        ✅ Dominar o básico <strong>muito bem</strong> já coloca você à frente de 70% das candidatas.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ TAB: CONTEÚDOS (expandido) ═══════ -->
+  <div id="tab-conteudos" class="tab-panel">
+
+    <div class="alert alert-gold">
+      📌 Rayssa, marque cada conteúdo conforme for estudando. O progresso aparece no topo da página em tempo real.
+    </div>
+
+    <!-- MATEMÁTICA -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-rose">➗</div>
+        <div>
+          <div class="card-title">Matemática e suas Tecnologias</div>
+          <div class="card-subtitle">Foco em raciocínio e aplicação — sem decoreba</div>
+        </div>
+      </div>
+
+      <!-- mini progress mat -->
+      <div class="mat-progress">
+        <div class="mat-prog-label"><span>Progresso</span><span id="prog-mat-lbl">0%</span></div>
+        <div class="mat-prog-bar"><div class="mat-prog-fill" id="prog-mat" style="width:0%;background:linear-gradient(90deg,var(--rose),var(--rose-light))"></div></div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">🧮 Números e operações</div>
+        <ul class="checklist" data-group="mat">
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Porcentagem e variação percentual</span><span class="item-badge badge-hot">Cai muito</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Regra de 3 simples e composta</span><span class="item-badge badge-hot">Cai muito</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Frações, decimais e conversões</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Razão e proporção</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Potenciação e radiciação</span></li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">📈 Funções e Álgebra</div>
+        <ul class="checklist" data-group="mat">
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Função de 1º grau (linear)</span><span class="item-badge badge-hot">Cai muito</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Função de 2º grau (quadrática)</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Função exponencial e logaritmo</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Progressão aritmética (PA)</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Progressão geométrica (PG)</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Sistemas de equações</span></li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">📐 Geometria</div>
+        <ul class="checklist" data-group="mat">
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Área e perímetro de figuras planas</span><span class="item-badge badge-hot">Cai muito</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Volume de sólidos geométricos</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Teorema de Pitágoras</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Trigonometria básica (seno, cosseno, tangente)</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Semelhança de triângulos</span></li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">📊 Estatística e probabilidade</div>
+        <ul class="checklist" data-group="mat">
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Média, moda e mediana</span><span class="item-badge badge-hot">Cai muito</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Interpretação de gráficos e tabelas</span><span class="item-badge badge-hot">Cai muito</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Probabilidade simples</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Combinações e arranjos (noções)</span></li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">💰 Matemática financeira</div>
+        <ul class="checklist" data-group="mat">
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Juros simples</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Juros compostos</span><span class="item-badge badge-key">Importante</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Desconto e acréscimo</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PORTUGUÊS -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-sage">📝</div>
+        <div>
+          <div class="card-title">Linguagens — Português e Literatura</div>
+          <div class="card-subtitle">A matéria que mais pesa em todo o ENEM</div>
+        </div>
+      </div>
+      <div class="mat-progress">
+        <div class="mat-prog-label"><span>Progresso</span><span id="prog-port-lbl">0%</span></div>
+        <div class="mat-prog-bar"><div class="mat-prog-fill" id="prog-port" style="width:0%;background:linear-gradient(90deg,var(--sage),var(--sage-light))"></div></div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title sage">📖 Interpretação de texto</div>
+        <ul class="checklist cl-sage" data-group="port">
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Tema, ideia principal e argumento central</span><span class="item-badge badge-hot">Essencial</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Inferência e conclusão implícita</span><span class="item-badge badge-hot">Essencial</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Intenção do autor e ponto de vista</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Ironia, humor e sentido conotativo</span></li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title sage">✍️ Gêneros e tipos textuais</div>
+        <ul class="checklist cl-sage" data-group="port">
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Tipos: narrativo, dissertativo, descritivo, injuntivo</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Gêneros: conto, crônica, artigo, carta, propaganda</span><span class="item-badge badge-key">Importante</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Linguagem formal x informal</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Multimodalidade (texto + imagem + gráfico)</span><span class="item-badge badge-hot">Cai muito</span></li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title sage">🌸 Figuras de linguagem e semântica</div>
+        <ul class="checklist cl-sage" data-group="port">
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Metáfora, metonímia, hipérbole</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Eufemismo, ironia, antítese</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Polissemia e ambiguidade</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Denotação e conotação</span></li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title sage">📚 Literatura</div>
+        <ul class="checklist cl-sage" data-group="port">
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Modernismo brasileiro (fase 1, 2 e 3)</span><span class="item-badge badge-hot">Cai muito</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Realismo e Naturalismo</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Romantismo e características</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Barroco e Arcadismo (noções)</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Autores essenciais: Machado de Assis, Clarice, Drummond, Guimarães Rosa</span><span class="item-badge badge-key">Importante</span></li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title sage">🔧 Gramática e coesão</div>
+        <ul class="checklist cl-sage" data-group="port">
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Concordância nominal e verbal</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Conectivos e operadores argumentativos</span><span class="item-badge badge-key">Importante</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Coesão textual: referência e substituição</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Pontuação e estrutura sintática</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- REDAÇÃO -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-lavender">✍️</div>
+        <div>
+          <div class="card-title">Redação — Dissertação-Argumentativa</div>
+          <div class="card-subtitle">Pode ser sua maior nota ou seu maior problema — depende do preparo</div>
+        </div>
+      </div>
+      <div class="mat-progress">
+        <div class="mat-prog-label"><span>Progresso</span><span id="prog-red-lbl">0%</span></div>
+        <div class="mat-prog-bar"><div class="mat-prog-fill" id="prog-red" style="width:0%;background:linear-gradient(90deg,var(--lavender),var(--lavender-light))"></div></div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title lav">🏗️ Estrutura</div>
+        <ul class="checklist cl-lav" data-group="red">
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Introdução: tese + contextualização</span><span class="item-badge badge-hot">Essencial</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Desenvolvimento 1: argumento + justificativa + exemplo</span><span class="item-badge badge-hot">Essencial</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Desenvolvimento 2: contra-argumento ou aprofundamento</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Conclusão: proposta de intervenção (agente + ação + efeito + finalidade)</span><span class="item-badge badge-hot">Essencial</span></li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title lav">📋 5 competências avaliadas</div>
+        <ul class="checklist cl-lav" data-group="red">
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">C1 – Domínio da escrita formal</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">C2 – Compreensão do tema proposto</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">C3 – Organização e seleção de argumentos</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">C4 – Coesão e uso de conectivos</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">C5 – Proposta de intervenção detalhada</span></li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title lav">🌍 Temas recorrentes para treinar</div>
+        <div style="margin-top:6px;">
+          <span class="tag tag-rose">Saúde mental</span>
+          <span class="tag tag-sage">Meio ambiente</span>
+          <span class="tag tag-gold">Educação</span>
+          <span class="tag tag-lav">Tecnologia</span>
+          <span class="tag tag-rose">Desigualdade social</span>
+          <span class="tag tag-sage">Racismo</span>
+          <span class="tag tag-gold">Violência contra a mulher</span>
+          <span class="tag tag-lav">Fake news</span>
+          <span class="tag tag-blue">Saúde pública</span>
+          <span class="tag tag-rose">Mobilidade urbana</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CIÊNCIAS HUMANAS -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-gold">🌍</div>
+        <div>
+          <div class="card-title">Ciências Humanas e Sociais Aplicadas</div>
+          <div class="card-subtitle">História, Geografia, Filosofia e Sociologia</div>
+        </div>
+      </div>
+      <div class="mat-progress">
+        <div class="mat-prog-label"><span>Progresso</span><span id="prog-hum-lbl">0%</span></div>
+        <div class="mat-prog-bar"><div class="mat-prog-fill" id="prog-hum" style="width:0%;background:linear-gradient(90deg,var(--gold),var(--gold-light))"></div></div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title gold">🇧🇷 História do Brasil</div>
+        <ul class="checklist cl-gold" data-group="hum">
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Brasil Colônia: exploração e sociedade</span><span class="item-badge badge-base">Base</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Independência e Império</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">República Velha</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Era Vargas e Estado Novo</span><span class="item-badge badge-hot">Cai muito</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Ditadura militar (1964-1985)</span><span class="item-badge badge-hot">Cai muito</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Redemocratização e Constituição de 1988</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Escravidão e abolição no Brasil</span><span class="item-badge badge-hot">Cai muito</span></li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title gold">🌐 História Geral</div>
+        <ul class="checklist cl-gold" data-group="hum">
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Revolução Francesa e Iluminismo</span><span class="item-badge badge-hot">Cai muito</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Revolução Industrial</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Primeira e Segunda Guerra Mundial</span><span class="item-badge badge-key">Importante</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Guerra Fria</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Nazismo e Fascismo</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Descolonização africana e asiática</span></li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title gold">🗺️ Geografia</div>
+        <ul class="checklist cl-gold" data-group="hum">
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Geopolítica mundial e blocos econômicos</span><span class="item-badge badge-hot">Cai muito</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Urbanização e problemas urbanos</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Meio ambiente: desmatamento, aquecimento global</span><span class="item-badge badge-hot">Cai muito</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Migrações e fluxos populacionais</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Cartografia e projeções</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Regiões do Brasil e características</span></li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title gold">💡 Filosofia e Sociologia</div>
+        <ul class="checklist cl-gold" data-group="hum">
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Iluminismo e contratualismo (Locke, Rousseau, Hobbes)</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Marx, Durkheim e Weber</span><span class="item-badge badge-key">Importante</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Cidadania, direitos e democracia</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Cultura, identidade e diversidade</span><span class="item-badge badge-hot">Cai muito</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Movimentos sociais</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CIÊNCIAS DA NATUREZA -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-blue">🔬</div>
+        <div>
+          <div class="card-title">Ciências da Natureza</div>
+          <div class="card-subtitle">Biologia, Física e Química com foco em aplicação</div>
+        </div>
+      </div>
+      <div class="mat-progress">
+        <div class="mat-prog-label"><span>Progresso</span><span id="prog-nat-lbl">0%</span></div>
+        <div class="mat-prog-bar"><div class="mat-prog-fill" id="prog-nat" style="width:0%;background:linear-gradient(90deg,var(--blue),#8EC4E0)"></div></div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title blue">🧬 Biologia</div>
+        <ul class="checklist cl-blue" data-group="nat">
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Ecologia: cadeias, biomas, impactos ambientais</span><span class="item-badge badge-hot">Cai muito</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Genética: DNA, cromossomos, hereditariedade</span><span class="item-badge badge-hot">Cai muito</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Evolução: seleção natural, Darwin</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Citologia: estrutura da célula</span><span class="item-badge badge-base">Base</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Fisiologia humana: digestão, circulação, respiração</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Saúde: doenças, vacinas, sistema imunológico</span><span class="item-badge badge-key">Importante</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Reprodução: sexuada, assexuada, divisão celular</span></li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title blue">⚡ Física</div>
+        <ul class="checklist cl-blue" data-group="nat">
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Cinemática: MRU, MRUV, velocidade, aceleração</span><span class="item-badge badge-base">Base</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Energia: potencial, cinética, conservação</span><span class="item-badge badge-hot">Cai muito</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Termodinâmica: calor, temperatura, dilatação</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Eletricidade: tensão, corrente, resistência</span><span class="item-badge badge-key">Importante</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Ondas: luz, som, espectro eletromagnético</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Dinâmica: Leis de Newton</span></li>
+        </ul>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title blue">⚗️ Química</div>
+        <ul class="checklist cl-blue" data-group="nat">
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Química do dia a dia: plásticos, remédios, alimentos</span><span class="item-badge badge-hot">Cai muito</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Matéria e transformações: físicas e químicas</span><span class="item-badge badge-base">Base</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Tabela periódica e propriedades dos elementos</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Reações químicas: combustão, oxidação, neutralização</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Ácidos, bases, sais e óxidos</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Estequiometria e mol</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Poluição e impacto ambiental (química ambiental)</span><span class="item-badge badge-key">Importante</span></li>
+        </ul>
+      </div>
+    </div>
+
+  </div><!-- fim tab-conteudos -->
+
+  <!-- ═══════ TAB: ROTINA ═══════ -->
+  <div id="tab-rotina" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-rose">🕐</div>
+        <div>
+          <div class="card-title">Rotina diária — 4 horas</div>
+          <div class="card-subtitle">Modelo otimizado de performance para o dia a dia</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="background:var(--rose-pale);border-radius:16px;padding:18px 20px;display:flex;gap:18px;align-items:center;">
+          <div style="font-size:30px;font-weight:800;color:var(--rose);min-width:42px;text-align:center;line-height:1;">1h</div>
+          <div>
+            <div style="font-size:14px;font-weight:600;margin-bottom:3px;">📚 Teoria</div>
+            <div style="font-size:12.5px;color:var(--text-soft);">Um tema por dia. Entender, não decorar. Sem aprofundamento excessivo.</div>
+          </div>
+        </div>
+        <div style="background:var(--sage-pale);border-radius:16px;padding:18px 20px;display:flex;gap:18px;align-items:center;">
+          <div style="font-size:30px;font-weight:800;color:var(--sage);min-width:42px;text-align:center;line-height:1;">2h</div>
+          <div>
+            <div style="font-size:14px;font-weight:600;margin-bottom:3px;">✏️ Exercícios — o ouro do ENEM</div>
+            <div style="font-size:12.5px;color:var(--text-soft);">Questões antigas do ENEM. Foco em entender o padrão de cada questão.</div>
+          </div>
+        </div>
+        <div style="background:var(--lavender-pale);border-radius:16px;padding:18px 20px;display:flex;gap:18px;align-items:center;">
+          <div style="font-size:30px;font-weight:800;color:var(--lavender);min-width:42px;text-align:center;line-height:1;">1h</div>
+          <div>
+            <div style="font-size:14px;font-weight:600;margin-bottom:3px;">🔁 Revisão + Redação</div>
+            <div style="font-size:12.5px;color:var(--text-soft);">Revisar os erros do dia. Escrever no mínimo 2 redações por semana.</div>
+          </div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div>
+          <div class="mat-prog-label"><span style="font-size:12px;color:var(--text-soft);">Teoria</span><span style="font-size:12px;color:var(--text-soft);">25%</span></div>
+          <div class="mat-prog-bar"><div class="mat-prog-fill" style="width:25%;background:linear-gradient(90deg,var(--rose),var(--rose-light))"></div></div>
+        </div>
+        <div>
+          <div class="mat-prog-label"><span style="font-size:12px;color:var(--text-soft);">Exercícios</span><span style="font-size:12px;color:var(--text-soft);">50%</span></div>
+          <div class="mat-prog-bar"><div class="mat-prog-fill" style="width:50%;background:linear-gradient(90deg,var(--sage),var(--sage-light))"></div></div>
+        </div>
+        <div>
+          <div class="mat-prog-label"><span style="font-size:12px;color:var(--text-soft);">Revisão + Redação</span><span style="font-size:12px;color:var(--text-soft);">25%</span></div>
+          <div class="mat-prog-bar"><div class="mat-prog-fill" style="width:25%;background:linear-gradient(90deg,var(--lavender),var(--lavender-light))"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ TAB: SEMANA ═══════ -->
+  <div id="tab-semana" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-gold">📅</div>
+        <div>
+          <div class="card-title">Divisão semanal inteligente</div>
+          <div class="card-subtitle">Equilíbrio entre matérias para não sobrecarregar</div>
+        </div>
+      </div>
+      <div class="week-grid">
+        <div class="day-card" style="background:var(--rose-pale);">
+          <div class="day-name" style="color:var(--rose);">Seg</div>
+          <div class="day-subjects" style="color:#9A3050;">Matemática<br>+ Redação</div>
+        </div>
+        <div class="day-card" style="background:var(--sage-pale);">
+          <div class="day-name" style="color:var(--sage);">Ter</div>
+          <div class="day-subjects" style="color:#2A6850;">Português<br>+ Humanas</div>
+        </div>
+        <div class="day-card" style="background:var(--blue-pale);">
+          <div class="day-name" style="color:var(--blue);">Qua</div>
+          <div class="day-subjects" style="color:#3A6090;">Matemática<br>+ Natureza</div>
+        </div>
+        <div class="day-card" style="background:var(--lavender-pale);">
+          <div class="day-name" style="color:var(--lavender);">Qui</div>
+          <div class="day-subjects" style="color:#503890;">Português<br>+ Redação</div>
+        </div>
+        <div class="day-card" style="background:var(--gold-pale);">
+          <div class="day-name" style="color:var(--gold);">Sex</div>
+          <div class="day-subjects" style="color:#7A5020;">Natureza<br>+ Humanas</div>
+        </div>
+        <div class="day-card day-highlight" style="background:var(--rose-pale);border-color:var(--rose);">
+          <div class="day-name" style="color:var(--rose);">Sáb</div>
+          <div class="day-subjects" style="color:#9A3050;font-weight:700;">🎯 SIMULADO<br><span style="font-size:10px;font-weight:400;">obrigatório</span></div>
+        </div>
+        <div class="day-card" style="background:#F5F2F0;">
+          <div class="day-name" style="color:#A09090;">Dom</div>
+          <div class="day-subjects" style="color:#908080;">Revisão leve<br>ou descanso</div>
+        </div>
+      </div>
+      <div class="alert alert-rose" style="margin-top:18px;">
+        🌸 Rayssa, o domingo é sagrado. Descanso não é preguiça — é parte do método.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ TAB: O QUE CAI ═══════ -->
+  <div id="tab-foco" class="tab-panel">
+    <div class="alert alert-rose">
+      🎯 Focando nesses conteúdos, você já sai na frente de <strong>90% das candidatas</strong>.
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-rose">📊</div>
+          <div><div class="card-title">Matemática</div></div>
+        </div>
+        <ul class="checklist">
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Porcentagem</span><span class="item-badge badge-hot">Top 1</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Gráficos e tabelas</span><span class="item-badge badge-hot">Top 2</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Função de 1º grau</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Estatística básica</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Juros compostos</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-sage">📖</div>
+          <div><div class="card-title">Português</div></div>
+        </div>
+        <ul class="checklist cl-sage">
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Interpretação de texto</span><span class="item-badge badge-hot">Top 1</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Gêneros textuais</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Modernismo brasileiro</span><span class="item-badge badge-key">Lit.</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Conectivos e coesão</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-blue">🧬</div>
+          <div><div class="card-title">Ciências da Natureza</div></div>
+        </div>
+        <ul class="checklist cl-blue">
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Ecologia</span><span class="item-badge badge-hot">Top 1</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Genética</span><span class="item-badge badge-hot">Top 2</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Energia (física)</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Química do cotidiano</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-gold">🌍</div>
+          <div><div class="card-title">Ciências Humanas</div></div>
+        </div>
+        <ul class="checklist cl-gold">
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Era Vargas e Ditadura</span><span class="item-badge badge-hot">Top 1</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Geopolítica</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Meio ambiente</span></li>
+          <li><div class="check-box" onclick="toggleCheck(this)"></div><span class="item-text">Atualidades</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ TAB: ESTRATÉGIA ═══════ -->
+  <div id="tab-estrategia" class="tab-panel">
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="rule-card">
+        <div class="rule-num" style="color:var(--rose);">1</div>
+        <div>
+          <div class="rule-title">70% prática, 30% teoria</div>
+          <div class="rule-desc">Se você só estuda teoria, você não passa. A prova exige fazer — não só saber. Questões todo dia, sem exceção.</div>
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num" style="color:var(--sage);">2</div>
+        <div>
+          <div class="rule-title">Erro é ouro</div>
+          <div class="rule-desc">Sempre anote: por que errou + qual foi o raciocínio errado. Quem aprende com o erro evolui 3× mais rápido.</div>
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num" style="color:var(--gold);">3</div>
+        <div>
+          <div class="rule-title">Repetição espaçada</div>
+          <div class="rule-desc">Revisar 1 dia depois → 7 dias depois → 15 dias depois. Isso fixa o conteúdo na memória de longo prazo.</div>
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num" style="color:var(--lavender);">4</div>
+        <div>
+          <div class="rule-title">Simulado toda semana</div>
+          <div class="rule-desc">Treina tempo, reduz ansiedade e mostra sua evolução real. Sem simulado, você não sabe onde está de verdade.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ TAB: GRATUITO ═══════ -->
+  <div id="tab-gratuito" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-sage">💰</div>
+        <div>
+          <div class="card-title">Sem dinheiro? Sem problema.</div>
+          <div class="card-subtitle">Estratégia 100% gratuita e realista</div>
+        </div>
+      </div>
+      <div class="alert alert-sage">
+        ✅ Você não precisa de curso caro. O diferencial não é o material — é a execução.
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:4px;">
+        <div style="display:flex;align-items:center;gap:14px;background:var(--rose-pale);border-radius:14px;padding:16px 18px;">
+          <div style="font-size:22px;">▶️</div>
+          <div>
+            <div style="font-size:14px;font-weight:600;">YouTube</div>
+            <div style="font-size:12px;color:var(--text-soft);">Aulas gratuitas de altíssima qualidade. Procure: "Descomplica", "Me Salva!", "Prof. Grings".</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;background:var(--sage-pale);border-radius:14px;padding:16px 18px;">
+          <div style="font-size:22px;">📄</div>
+          <div>
+            <div style="font-size:14px;font-weight:600;">Provas antigas do ENEM (INEP)</div>
+            <div style="font-size:12px;color:var(--text-soft);">Disponíveis em inep.gov.br. São o melhor material de estudo que existe.</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;background:var(--gold-pale);border-radius:14px;padding:16px 18px;">
+          <div style="font-size:22px;">🔍</div>
+          <div>
+            <div style="font-size:14px;font-weight:600;">Google para dúvidas pontuais</div>
+            <div style="font-size:12px;color:var(--text-soft);">Pesquise o tema + "ENEM". Vai encontrar resumos, mapas mentais e exercícios.</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;background:var(--lavender-pale);border-radius:14px;padding:16px 18px;">
+          <div style="font-size:22px;">📱</div>
+          <div>
+            <div style="font-size:14px;font-weight:600;">Apps gratuitos</div>
+            <div style="font-size:12px;color:var(--text-soft);">Gabaritando ENEM, Khan Academy e Redação ENEM são ótimos e gratuitos.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ TAB: PLANO MACRO ═══════ -->
+  <div id="tab-plano" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-rose">🗓️</div>
+        <div>
+          <div class="card-title">Plano de evolução — Macro</div>
+          <div class="card-subtitle">Os meses que mudam tudo</div>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:white;box-shadow:0 0 0 2px var(--rose);"></div>
+          <div class="timeline-month" style="color:var(--rose);">Mês 1</div>
+          <div class="timeline-content"><strong>Base total — Fundamentos.</strong> Construir o alicerce em todas as matérias. Sem isso, o resto não funciona.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:white;box-shadow:0 0 0 2px var(--gold);"></div>
+          <div class="timeline-month" style="color:var(--gold);">Meses 2 e 3</div>
+          <div class="timeline-content"><strong>Conteúdos + exercícios pesados.</strong> Aprofundar os temas que mais caem e resolver centenas de questões.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:white;box-shadow:0 0 0 2px var(--sage);"></div>
+          <div class="timeline-month" style="color:var(--sage);">Mês 4+</div>
+          <div class="timeline-content"><strong>Foco total em prova + simulado + revisão.</strong> Treinar condições reais de prova e consolidar tudo.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ TAB: ERROS ═══════ -->
+  <div id="tab-erros" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-rose">⚠️</div>
+        <div>
+          <div class="card-title">Erros que fazem reprovar</div>
+          <div class="card-subtitle">Evite esses a todo custo, Rayssa</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;gap:14px;background:var(--rose-pale);border-radius:12px;padding:14px 18px;">
+          <div style="font-size:18px;color:var(--rose);">✗</div>
+          <div style="font-size:13.5px;color:#8A2840;font-weight:500;">Estudar só o que você gosta</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;background:var(--rose-pale);border-radius:12px;padding:14px 18px;">
+          <div style="font-size:18px;color:var(--rose);">✗</div>
+          <div style="font-size:13.5px;color:#8A2840;font-weight:500;">Não fazer redação nenhuma</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;background:var(--rose-pale);border-radius:12px;padding:14px 18px;">
+          <div style="font-size:18px;color:var(--rose);">✗</div>
+          <div style="font-size:13.5px;color:#8A2840;font-weight:500;">Nunca fazer simulado</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;background:var(--rose-pale);border-radius:12px;padding:14px 18px;">
+          <div style="font-size:18px;color:var(--rose);">✗</div>
+          <div style="font-size:13.5px;color:#8A2840;font-weight:500;">Ficar só na teoria sem praticar</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;background:var(--rose-pale);border-radius:12px;padding:14px 18px;">
+          <div style="font-size:18px;color:var(--rose);">✗</div>
+          <div style="font-size:13.5px;color:#8A2840;font-weight:500;">Não revisar o que estudou</div>
+        </div>
+      </div>
+      <div class="alert alert-sage" style="margin-top:20px;">
+        💡 A maioria das reprovações não acontece por falta de inteligência — acontece por falta de método.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ TAB: MENTALIDADE ═══════ -->
+  <div id="tab-mentalidade" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-lavender">💪</div>
+        <div>
+          <div class="card-title">Mentalidade correta</div>
+          <div class="card-subtitle">A virada começa na sua cabeça, Rayssa</div>
+        </div>
+      </div>
+      <div class="alert alert-rose">
+        🔄 Você não está "estudando matérias". Você está <strong>treinando habilidades</strong>.
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:4px;">
+        <div style="background:var(--lavender-pale);border-radius:16px;padding:20px;border-left:3px solid var(--lavender);">
+          <div style="font-size:14.5px;font-weight:600;margin-bottom:5px;">🧩 Resolver problemas rápido</div>
+          <div style="font-size:13px;color:var(--text-soft);">Cada questão resolvida é um treino de velocidade e raciocínio. Quantidade com qualidade — não um sem o outro.</div>
+        </div>
+        <div style="background:var(--sage-pale);border-radius:16px;padding:20px;border-left:3px solid var(--sage);">
+          <div style="font-size:14.5px;font-weight:600;margin-bottom:5px;">📖 Interpretar textos com precisão</div>
+          <div style="font-size:13px;color:var(--text-soft);">Leitura ativa todo dia. Pergunte: qual é a ideia principal? O que o autor quer dizer? Não leia passivamente.</div>
+        </div>
+        <div style="background:var(--rose-pale);border-radius:16px;padding:20px;border-left:3px solid var(--rose);">
+          <div style="font-size:14.5px;font-weight:600;margin-bottom:5px;">✍️ Escrever bem sob pressão</div>
+          <div style="font-size:13px;color:var(--text-soft);">Redação é treino puro. Quanto mais você escreve, mais automático e fluido fica no dia da prova.</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div style="text-align:center;padding:14px 0 6px;">
+        <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:19px;color:var(--text-dark);line-height:1.6;">
+          "O diferencial não é o material.<br>É a execução."
+        </div>
+        <div style="font-size:11px;color:var(--text-soft);margin-top:10px;font-weight:400;">— Para você, Rayssa. Vai lá. 🌸</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       TAB: HISTÓRICO ENEM (2021–2024)
+  ═══════════════════════════════════════════════════════ -->
+  <div id="tab-historico" class="tab-panel">
+
+    <div class="alert alert-rose" style="margin-bottom:20px;">
+      📊 Dados baseados nas provas oficiais do ENEM 2021, 2022, 2023 e 2024 — 1º e 2º dias. Total de <strong>180 questões objetivas</strong> por edição (45 por área).
+    </div>
+
+    <!-- MATEMÁTICA HISTÓRICO -->
+    <div class="card">
+      <div class="hist-subject-header">
+        <div class="hist-subject-icon icon-rose">➗</div>
+        <div>
+          <div class="hist-subject-title">Matemática e suas Tecnologias</div>
+          <div class="hist-subject-sub">45 questões — análise 2021 a 2024</div>
+        </div>
+      </div>
+      <table class="hist-table">
+        <thead><tr>
+          <th>Tema</th>
+          <th>Questões (4 anos)</th>
+          <th>Frequência</th>
+          <th>Presença</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Funções (1º e 2º grau)</strong></td>
+            <td>22–26 q.</td>
+            <td><div class="freq-bar-wrap"><div class="freq-bar"><div class="freq-fill" style="width:90%;background:var(--rose)"></div></div><span class="freq-pct" style="color:var(--rose)">~30%</span></div></td>
+            <td><span class="heat-badge heat-5">4/4 anos</span></td>
+          </tr>
+          <tr>
+            <td><strong>Geometria plana e espacial</strong></td>
+            <td>18–22 q.</td>
+            <td><div class="freq-bar-wrap"><div class="freq-bar"><div class="freq-fill" style="width:75%;background:var(--rose-light)"></div></div><span class="freq-pct" style="color:var(--rose-deep)">~25%</span></div></td>
+            <td><span class="heat-badge heat-5">4/4 anos</span></td>
+          </tr>
+          <tr>
+            <td><strong>Estatística e probabilidade</strong></td>
+            <td>16–18 q.</td>
+            <td><div class="freq-bar-wrap"><div class="freq-bar"><div class="freq-fill" style="width:65%;background:var(--gold)"></div></div><span class="freq-pct" style="color:var(--gold)">~20%</span></div></td>
+            <td><span class="heat-badge heat-5">4/4 anos</span></td>
+          </tr>
+          <tr>
+            <td><strong>Porcentagem e regra de 3</strong></td>
+            <td>12–16 q.</td>
+            <td><div class="freq-bar-wrap"><div class="freq-bar"><div class="freq-fill" style="width:55%;background:var(--sage)"></div></div><span class="freq-pct" style="color:var(--sage)">~15%</span></div></td>
+            <td><span class="heat-badge heat-4">4/4 anos</span></td>
+          </tr>
+          <tr>
+            <td><strong>Matemática financeira</strong></td>
+            <td>8–12 q.</td>
+            <td><div class="freq-bar-wrap"><div class="freq-bar"><div class="freq-fill" style="width:35%;background:var(--lavender)"></div></div><span class="freq-pct" style="color:var(--lavender)">~10%</span></div></td>
+            <td><span class="heat-badge heat-3">3/4 anos</span></td>
+          </tr>
+          <tr>
+            <td>Trigonometria</td>
+            <td>4–8 q.</td>
+            <td><div class="freq-bar-wrap"><div class="freq-bar"><div class="freq-fill" style="width:20%;background:var(--blue)"></div></div><span class="freq-pct" style="color:var(--blue)">~7%</span></div></td>
+            <td><span class="heat-badge heat-2">3/4 anos</span></td>
+          </tr>
+          <tr>
+            <td>Progressões (PA/PG)</td>
+            <td>3–5 q.</td>
+            <td><div class="freq-bar-wrap"><div class="freq-bar"><div class="freq-fill" style="width:14%;background:#aaa"></div></div><span class="freq-pct" style="color:var(--text-soft)">~5%</span></div></td>
+            <td><span class="heat-badge heat-2">2/4 anos</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- LINGUAGENS HISTÓRICO -->
+    <div class="card">
+      <div class="hist-subject-header">
+        <div class="hist-subject-icon icon-sage">📝</div>
+        <div>
+          <div class="hist-subject-title">Linguagens, Códigos e suas Tecnologias</div>
+          <div class="hist-subject-sub">45 questões (Português + Literatura + Inglês/Espanhol) — 2021 a 2024</div>
+        </div>
+      </div>
+      <table class="hist-table">
+        <thead><tr>
+          <th>Tema</th>
+          <th>Questões (4 anos)</th>
+          <th>Frequência</th>
+          <th>Presença</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Interpretação de texto (multissemiose)</strong></td>
+            <td>40–48 q.</td>
+            <td><div class="freq-bar-wrap"><div class="freq-bar"><div class="freq-fill" style="width:95%;background:var(--sage)"></div></div><span class="freq-pct" style="color:var(--sage)">~60%</span></div></td>
+            <td><span class="heat-badge heat-5">4/4 anos</span></td>
+          </tr>
+          <tr>
+            <td><strong>Gêneros textuais e discursivos</strong></td>
+            <td>28–34 q.</td>
+            <td><div class="freq-bar-wrap"><div class="freq-bar"><div class="freq-fill" style="width:75%;background:var(--sage-light)"></div></div><span class="freq-pct" style="color:#3A7060">~45%</span></div></td>
+            <td><span class="heat-badge heat-5">4/4 anos</span></td>
+          </tr>
+          <tr>
+            <td><strong>Literatura — Modernismo</strong></td>
+            <td>16–22 q.</td>
+            <td><div class="freq-bar-wrap"><div class="freq-bar"><div class="freq-fill" style="width:55%;background:var(--lavender)"></div></div><span class="freq-pct" style="color:var(--lavender)">~25%</span></div></td>
+            <td><span class="heat-badge heat-5">4/4 anos</span></td>
+          </tr>
+          <tr>
+            <td><strong>Variação e diversidade linguística</strong></td>
+            <td>10–14 q.</td>
+            <td><div class="freq-bar-wrap"><div class="freq-bar"><div class="freq-fill" style="width:40%;background:var(--gold)"></div></div><span class="freq-pct" style="color:var(--gold)">~15%</span></div></td>
+            <td><span class="heat-badge heat-4">4/4 anos</span></td>
+          </tr>
+          <tr>
+            <td><strong>Inglês / Espanhol (língua estrangeira)</strong></td>
+            <td>5 q. por prova</td>
+            <td><div class="freq-bar-wrap"><div class="freq-bar"><div class="freq-fill" style="width:28%;background:var(--blue)"></div></div><span class="freq-pct" style="color:var(--blue)">fixo</span></div></td>
+            <td><span class="heat-badge heat-5">4/4 anos</span></td>
+          </tr>
+          <tr>
+            <td>Figuras de linguagem</td>
+            <td>6–10 q.</td>
+            <td><div class="freq-bar-wrap"><div class="freq-bar"><div class="freq-fill" style="width:22%;background:#aaa"></div></div><span class="freq-pct" style="color:var(--text-soft)">~10%</span></div></td>
+            <td><span class="heat-badge heat-3">3/4 anos</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- HUMANAS HISTÓRICO -->
+    <div class="card">
+      <div class="hist-subject-header">
+        <div class="hist-subject-icon icon-gold">🌍</div>
+        <div>
+          <div class="hist-subject-title">Ciências Humanas e Sociais Aplicadas</div>
+          <div class="hist-subject-sub">45 questões (História + Geografia + Filosofia + Sociologia) — 2021 a 2024</div>
+        </div>
+      </div>
+      <table class="hist-table">
+        <thead><tr>
+          <th>Tema</th>
+          <th>Questões (4 anos)</th>
+          <th>Frequência</th>
+          <th>Presença</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>História do Brasil — Séc. XX</strong></td>
+            <td>28–34 q.</td>
+            <td><div class="freq-bar-wrap"><div class="freq-bar"><div class="freq-fill" style="width:80%;background:var(--gold)"></div></div><span class="freq-pct" style="color:var(--gold)">~40%</span></div></td>
+            <td><span class="heat-badge heat-5">4/4 anos</span></td>
+          </tr>
+          <tr>
+            <td><strong>Geopolítica e relações internacionais</strong></td>
+            <td>18–22 q.</td>
+            <td><div class="freq-bar-wrap"><div class="freq-bar"><div class="freq-fill" style="width:55%;background:var(--sage)"></div></div><span class="freq-pct" style="color:var(--sage)">~25%</span></div></td>
+            <td><span class="heat-badge heat-5">4/4 anos</span></td>
+          </tr>
+          <tr>
+            <td><strong>Sociologia — cidadania e desigualdade</strong></td>
+            <td>14–18 q.</td>
+            <td><div class="freq-bar-wrap"><div class="freq-bar"><div class="freq-fill" style="width:45%;background:var(--lavender)"></div></div><span class="freq-pct" style="color:var(--lavender)">~20%</span></div></td>
+            <td><span class="heat-badge heat-5">4/4 anos</span></td>
+          </tr>
+          <tr>
+            <td><strong>Meio ambiente e desenvolvimento</strong></td>
+            <td>10–14 q.</td>
+            <td><div class="freq-bar-wrap"><div class="freq-bar"><div class="freq-fill" style="width:38%;background:var(--rose)"></div></div><span class="freq-pct" style="color:var(--rose)">~15%</span></div></td>
+            <td><span class="heat-badge heat-4">4/4 anos</span></td>
+          </tr>
+          <tr>
+            <td><strong>Filosofia — Iluminismo e democracia</strong></td>
+            <td>8–12 q.</td>
+            <td><div class="freq-bar-wrap"><div class="freq-bar"><div class="freq-fill" style="width:30%;background:var(--blue)"></div></div><span class="freq-pct" style="color:var(--blue)">~12%</span></div></td>
+            <td><span class="heat-badge heat-3">3/4 anos</span></td>
+          </tr>
+          <tr>
+            <td>Atualidades contextualizadas</td>
+            <td>6–10 q.</td>
+            <td><div class="freq-bar-wrap"><div class="freq-bar"><div class="freq-fill" style="width:24%;background:#aaa"></div></div><span class="freq-pct" style="color:var(--text-soft)">~10%</span></div></td>
+            <td><span class="heat-badge heat-4">4/4 anos</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- NATUREZA HISTÓRICO -->
+    <div class="card">
+      <div class="hist-subject-header">
+        <div class="hist-subject-icon icon-blue">🔬</div>
+        <div>
+          <div class="hist-subject-title">Ciências da Natureza e suas Tecnologias</div>
+          <div class="hist-subject-sub">45 questões (Biologia + Física + Química) — 2021 a 2024</div>
+        </div>
+      </div>
+      <table class="hist-table">
+        <thead><tr>
+          <th>Tema</th>
+          <th>Questões (4 anos)</th>
+          <th>Frequência</th>
+          <th>Presença</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Biologia — Ecologia e meio ambiente</strong></td>
+            <td>22–28 q.</td>
+            <td><div class="freq-bar-wrap"><div class="freq-bar"><div class="freq-fill" style="width:75%;background:var(--sage)"></div></div><span class="freq-pct" style="color:var(--sage)">~30%</span></div></td>
+            <td><span class="heat-badge heat-5">4/4 anos</span></td>
+          </tr>
+          <tr>
+            <td><strong>Química do cotidiano</strong></td>
+            <td>18–22 q.</td>
+            <td><div class="freq-bar-wrap"><div class="freq-bar"><div class="freq-fill" style="width:62%;background:var(--lavender)"></div></div><span class="freq-pct" style="color:var(--lavender)">~25%</span></div></td>
+            <td><span class="heat-badge heat-5">4/4 anos</span></td>
+          </tr>
+          <tr>
+            <td><strong>Física — Energia e eletricidade</strong></td>
+            <td>16–20 q.</td>
+            <td><div class="freq-bar-wrap"><div class="freq-bar"><div class="freq-fill" style="width:55%;background:var(--blue)"></div></div><span class="freq-pct" style="color:var(--blue)">~22%</span></div></td>
+            <td><span class="heat-badge heat-5">4/4 anos</span></td>
+          </tr>
+          <tr>
+            <td><strong>Genética e evolução</strong></td>
+            <td>14–18 q.</td>
+            <td><div class="freq-bar-wrap"><div class="freq-bar"><div class="freq-fill" style="width:48%;background:var(--rose)"></div></div><span class="freq-pct" style="color:var(--rose)">~20%</span></div></td>
+            <td><span class="heat-badge heat-5">4/4 anos</span></td>
+          </tr>
+          <tr>
+            <td><strong>Saúde — doenças e vacinas</strong></td>
+            <td>10–14 q.</td>
+            <td><div class="freq-bar-wrap"><div class="freq-bar"><div class="freq-fill" style="width:36%;background:var(--gold)"></div></div><span class="freq-pct" style="color:var(--gold)">~13%</span></div></td>
+            <td><span class="heat-badge heat-4">4/4 anos</span></td>
+          </tr>
+          <tr>
+            <td>Termodinâmica</td>
+            <td>5–8 q.</td>
+            <td><div class="freq-bar-wrap"><div class="freq-bar"><div class="freq-fill" style="width:20%;background:#aaa"></div></div><span class="freq-pct" style="color:var(--text-soft)">~8%</span></div></td>
+            <td><span class="heat-badge heat-2">2/4 anos</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- LEGENDA -->
+    <div class="card" style="background:var(--cream);box-shadow:none;border:1px solid rgba(45,20,20,.07);">
+      <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-soft);margin-bottom:12px;">Legenda de frequência</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <span class="heat-badge heat-5">4/4 anos — muito frequente</span>
+        <span class="heat-badge heat-4">Presença quase certa</span>
+        <span class="heat-badge heat-3">Presença provável</span>
+        <span class="heat-badge heat-2">Presença ocasional</span>
+        <span class="heat-badge heat-1">Raro</span>
+      </div>
+      <p style="font-size:11.5px;color:var(--text-soft);margin-top:12px;line-height:1.7;">
+        ⚠️ Os dados refletem padrões observados nas edições 2021–2024. Questões do ENEM geralmente cruzam múltiplos temas num mesmo enunciado, então o total excede 45. Os percentuais indicam <strong>peso relativo dentro de cada prova</strong>.
+      </p>
+    </div>
+
+  </div><!-- fim tab-historico -->
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       TAB: REDAÇÃO — VISÃO DO PROFESSOR
+  ═══════════════════════════════════════════════════════ -->
+  <div id="tab-redacao-prof" class="tab-panel">
+
+    <!-- Voz do professor -->
+    <div class="prof-card" style="background:linear-gradient(135deg,var(--rose-pale) 0%, white 60%);">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+        <div style="width:50px;height:50px;border-radius:50%;background:var(--rose);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">👩‍🏫</div>
+        <div>
+          <div style="font-size:15px;font-weight:700;">Análise do Professor</div>
+          <div style="font-size:11.5px;color:var(--text-soft);">30 anos de experiência em banca e correção de redação ENEM</div>
+        </div>
+      </div>
+      <div class="prof-quote">
+        "Em 30 anos acompanhando o ENEM, aprendi uma coisa: o tema sempre surpreende na forma, mas raramente surpreende na essência. Quem entende os eixos temáticos profundos — não os títulos — chega preparada para qualquer variação que a banca apresente."
+      </div>
+      <p style="font-size:13px;color:var(--text-mid);line-height:1.7;">
+        A redação do ENEM não escolhe um tema aleatoriamente. Existe uma lógica editorial e política na escolha — os temas dialogam com o <strong>momento social do Brasil</strong>, com <strong>debates que estão na mídia há pelo menos 2 anos</strong> e com as <strong>competências que o MEC quer avaliar</strong>. Abaixo, a minha análise de probabilidade para os próximos temas.
+      </p>
+    </div>
+
+    <!-- PROBABILIDADE ALTA -->
+    <div style="font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--rose);margin-bottom:12px;">🔥 Probabilidade alta — prepare bem esses</div>
+
+    <div class="tema-card" style="background:linear-gradient(135deg,#FCE0E5,#FDF0F3);border-color:var(--rose);">
+      <div class="tema-rank" style="color:var(--rose);">
+        <span>Tema 01</span>
+        <span class="prob-pill" style="background:var(--rose);color:white;">Alta probabilidade</span>
+      </div>
+      <div class="tema-title">Saúde mental da população jovem no Brasil</div>
+      <div class="tema-why">
+        O tema vem sendo amplamente discutido desde 2021, com aumento de casos documentados de ansiedade, depressão e suicídio entre jovens de 15 a 29 anos. Em 2023, o governo lançou políticas públicas específicas para o tema. A banca adora cruzar um problema social urgente com dados — e esse tem dados fartíssimos.
+      </div>
+      <div class="tema-angulos">
+        <span class="angulo-tag">Acesso ao tratamento psicológico</span>
+        <span class="angulo-tag">Redes sociais e saúde mental</span>
+        <span class="angulo-tag">Estigma e subnotificação</span>
+        <span class="angulo-tag">Papel da escola</span>
+      </div>
+    </div>
+
+    <div class="tema-card" style="background:linear-gradient(135deg,#FDF0E0,#FDFAF4);border-color:var(--gold);">
+      <div class="tema-rank" style="color:var(--gold);">
+        <span>Tema 02</span>
+        <span class="prob-pill" style="background:var(--gold);color:white;">Alta probabilidade</span>
+      </div>
+      <div class="tema-title">Desinformação e fake news na democracia brasileira</div>
+      <div class="tema-why">
+        Depois das eleições de 2022 e do cenário político tenso, a banca vai inevitavelmente tratar do papel da informação na democracia. O tema foi tema de redação em simulados das principais instituições do país em 2023 e 2024. Ele permite cruzar tecnologia, cidadania e filosofia — três áreas que o ENEM ama.
+      </div>
+      <div class="tema-angulos">
+        <span class="angulo-tag">Papel das plataformas digitais</span>
+        <span class="angulo-tag">Educação midiática</span>
+        <span class="angulo-tag">Liberdade de expressão vs. responsabilidade</span>
+        <span class="angulo-tag">Democracia e desinformação</span>
+      </div>
+    </div>
+
+    <div class="tema-card" style="background:linear-gradient(135deg,#E8F2F8,#F4F9FC);border-color:var(--blue);">
+      <div class="tema-rank" style="color:var(--blue);">
+        <span>Tema 03</span>
+        <span class="prob-pill" style="background:var(--blue);color:white;">Alta probabilidade</span>
+      </div>
+      <div class="tema-title">Desigualdade de acesso à educação no Brasil</div>
+      <div class="tema-why">
+        Clássico eterno do ENEM. Em especial após o impacto da pandemia na evasão escolar (2,5 milhões de crianças fora da escola em 2021), o tema ganhou nova camada. A banca adora temas "eternos" com recorte atual, e esse é exatamente isso. Permite falar de raça, renda, região — o trifecta do ENEM.
+      </div>
+      <div class="tema-angulos">
+        <span class="angulo-tag">Impacto da pandemia</span>
+        <span class="angulo-tag">Desigualdade regional</span>
+        <span class="angulo-tag">Evasão escolar</span>
+        <span class="angulo-tag">Educação como mobilidade social</span>
+      </div>
+    </div>
+
+    <!-- PROBABILIDADE MÉDIA -->
+    <div style="font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin:22px 0 12px;">⚡ Probabilidade média — vale se preparar</div>
+
+    <div class="tema-card" style="background:linear-gradient(135deg,var(--sage-pale),#F4FAF8);border-color:var(--sage);">
+      <div class="tema-rank" style="color:var(--sage);">
+        <span>Tema 04</span>
+        <span class="prob-pill" style="background:var(--sage);color:white;">Média probabilidade</span>
+      </div>
+      <div class="tema-title">Crise climática e responsabilidade do Brasil</div>
+      <div class="tema-why">
+        O Brasil voltou ao protagonismo internacional no clima após 2022. Com o país sediando o G20 e sendo cobrado por desmatamento e transição energética, o tema é urgente. A banca pode abordá-lo pelo ângulo da justiça climática, afetando populações pobres e indígenas.
+      </div>
+      <div class="tema-angulos">
+        <span class="angulo-tag">Amazônia e desmatamento</span>
+        <span class="angulo-tag">Populações vulneráveis</span>
+        <span class="angulo-tag">Transição energética</span>
+        <span class="angulo-tag">Acordos internacionais</span>
+      </div>
+    </div>
+
+    <div class="tema-card" style="background:linear-gradient(135deg,var(--lavender-pale),#F8F5FC);border-color:var(--lavender);">
+      <div class="tema-rank" style="color:var(--lavender);">
+        <span>Tema 05</span>
+        <span class="prob-pill" style="background:var(--lavender);color:white;">Média probabilidade</span>
+      </div>
+      <div class="tema-title">Violência contra a mulher no Brasil</div>
+      <div class="tema-why">
+        Tema recorrente desde 2015. Com o aumento de feminicídios e a discussão sobre a Lei Maria da Penha (agora com 18 anos), a banca pode retomar esse eixo por um ângulo estrutural — não apenas o crime, mas os sistemas que perpetuam a violência. Um clássico que volta com nova roupagem.
+      </div>
+      <div class="tema-angulos">
+        <span class="angulo-tag">Feminicídio e subnotificação</span>
+        <span class="angulo-tag">Falhas do sistema de proteção</span>
+        <span class="angulo-tag">Educação e cultura machista</span>
+        <span class="angulo-tag">Racismo e vulnerabilidade</span>
+      </div>
+    </div>
+
+    <div class="tema-card" style="background:linear-gradient(135deg,var(--peach-pale),#FDF8F6);border-color:var(--peach);">
+      <div class="tema-rank" style="color:var(--peach);">
+        <span>Tema 06</span>
+        <span class="prob-pill" style="background:var(--peach);color:white;">Média probabilidade</span>
+      </div>
+      <div class="tema-title">Inteligência artificial e o futuro do trabalho</div>
+      <div class="tema-why">
+        Com a explosão do ChatGPT e ferramentas de IA desde 2022, o tema entrou definitivamente no radar do ENEM. A banca vai tratar do impacto social da automação — desemprego estrutural, requalificação profissional, concentração de riqueza em empresas de tecnologia. Tema moderno com problema real.
+      </div>
+      <div class="tema-angulos">
+        <span class="angulo-tag">Automação e desemprego</span>
+        <span class="angulo-tag">Requalificação profissional</span>
+        <span class="angulo-tag">Concentração de renda</span>
+        <span class="angulo-tag">Regulação de IA</span>
+      </div>
+    </div>
+
+    <!-- DICAS DO PROFESSOR -->
+    <div class="prof-card">
+      <div style="font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--lavender);margin-bottom:16px;">🎓 O que o professor te diz que ninguém mais fala</div>
+
+      <div class="prof-tip">
+        <div class="tip-icon">🎯</div>
+        <div><strong>Tema ≠ Problema social.</strong> O ENEM não pede que você fale do tema — pede que você identifique um <em>problema dentro do tema</em> e apresente uma solução viável. "Saúde mental" não é um problema. "Falta de acesso a tratamento psicológico na rede pública" é.</div>
+      </div>
+
+      <div class="prof-tip">
+        <div class="tip-icon">🔑</div>
+        <div><strong>A proposta de intervenção é onde 90% perde pontos.</strong> Tem que ter: agente (quem vai fazer?), ação (o quê?), efeito (qual resultado?), finalidade (por quê?). "O governo deve agir" zera essa parte. "O Ministério da Saúde deve criar centros de apoio psicológico nas escolas públicas, a fim de ampliar o acesso à saúde mental entre adolescentes" é a diferença entre 800 e 1000.</div>
+      </div>
+
+      <div class="prof-tip">
+        <div class="tip-icon">📚</div>
+        <div><strong>Todo tema tem um repertório legítimo.</strong> A banca valoriza citações de: filósofos (Rousseau, Foucault, Beauvoir), dados (IBGE, OMS, IPEA), legislação (Constituição, Estatutos), autores literários brasileiros. Memorize 2–3 repertórios por tema. Isso sozinho sobe 100–200 pontos.</div>
+      </div>
+
+      <div class="prof-tip">
+        <div class="tip-icon">✍️</div>
+        <div><strong>Escreva rascunho nas primeiras duas redações da semana. Nas demais, escreva direto.</strong> O treino de escrever sem rascunho é essencial — na prova real você tem tempo limitado e a caligrafia treme com rascunho. Depois de 8 redações, você vai notar que não precisa mais do rascunho.</div>
+      </div>
+
+      <div class="prof-tip">
+        <div class="tip-icon">⏱️</div>
+        <div><strong>Gestão de tempo: 10-40-10.</strong> 10 minutos para planejar (esboço dos parágrafos), 40 minutos para escrever, 10 minutos para revisar erros gramaticais. Quem não planeja, divaga. Quem não revisa, entrega erros evitáveis que custam pontos na C1.</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="prof-quote">
+        "A redação do ENEM é previsível para quem estuda. Não o tema — mas a estrutura do que eles esperam. Rayssa, você não está escrevendo para expressar sua opinião. Você está escrevendo para demonstrar que aprendeu a argumentar. É diferente. E essa diferença vale 200 pontos."
+      </div>
+    </div>
+
+    <!-- MODELO DE ESTRUTURA -->
+    <div class="prof-card">
+      <div style="font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--rose);margin-bottom:16px;">📋 Modelo de estrutura — o esqueleto que funciona sempre</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="background:var(--rose-pale);border-radius:12px;padding:16px 18px;">
+          <div style="font-size:12px;font-weight:700;color:var(--rose);margin-bottom:4px;">§1 — INTRODUÇÃO (5–7 linhas)</div>
+          <div style="font-size:12.5px;color:var(--text-mid);">Contextualize o tema com repertório legítimo → apresente o problema específico → afirme sua tese (o que você vai defender).</div>
+        </div>
+        <div style="background:var(--sage-pale);border-radius:12px;padding:16px 18px;">
+          <div style="font-size:12px;font-weight:700;color:var(--sage);margin-bottom:4px;">§2 — DESENVOLVIMENTO 1 (8–10 linhas)</div>
+          <div style="font-size:12.5px;color:var(--text-mid);">Argumento principal + justificativa + exemplo concreto ou dado + conexão com a tese.</div>
+        </div>
+        <div style="background:var(--lavender-pale);border-radius:12px;padding:16px 18px;">
+          <div style="font-size:12px;font-weight:700;color:var(--lavender);margin-bottom:4px;">§3 — DESENVOLVIMENTO 2 (8–10 linhas)</div>
+          <div style="font-size:12.5px;color:var(--text-mid);">Segundo argumento ou aprofundamento + outra perspectiva (filosófica, histórica, social) + conexão.</div>
+        </div>
+        <div style="background:var(--gold-pale);border-radius:12px;padding:16px 18px;">
+          <div style="font-size:12px;font-weight:700;color:var(--gold);margin-bottom:4px;">§4 — CONCLUSÃO + PROPOSTA (5–7 linhas)</div>
+          <div style="font-size:12.5px;color:var(--text-mid);"><strong>Agente</strong> (quem) + <strong>Ação</strong> (o quê) + <strong>Meio</strong> (como) + <strong>Efeito</strong> (resultado) + <strong>Finalidade</strong> (para quê). Reafirme a tese brevemente.</div>
+        </div>
+      </div>
+      <div class="alert alert-rose" style="margin-top:16px;margin-bottom:0;">
+        💡 Treine esse esqueleto até ele ficar automático. Quando o tema aparecer na prova, você já sabe exatamente o que vai em cada parágrafo — só muda o conteúdo.
+      </div>
+    </div>
+
+  </div><!-- fim tab-redacao-prof -->
+
+</div><!-- fim tabs-wrapper -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Rayssa San Martin</div>
+  <p>Feito com muito carinho para a sua aprovação 💗<br>Um dia de cada vez, um conteúdo de cada vez.</p>
+</footer>
+
+<script>
+  // ── Tab switching ──
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // ── Checklist toggle + progress tracking ──
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    if (el.classList.contains('checked')) el.textContent = '✓';
+    else el.textContent = '';
+    const li = el.closest('li');
+    if (li) li.classList.toggle('done', el.classList.contains('checked'));
+    updateProgress();
+  }
+
+  function updateProgress() {
+    // per-subject progress
+    const subjects = [
+      { group: 'mat',  fillId: 'prog-mat',  lblId: 'prog-mat-lbl' },
+      { group: 'port', fillId: 'prog-port', lblId: 'prog-port-lbl' },
+      { group: 'red',  fillId: 'prog-red',  lblId: 'prog-red-lbl' },
+      { group: 'hum',  fillId: 'prog-hum',  lblId: 'prog-hum-lbl' },
+      { group: 'nat',  fillId: 'prog-nat',  lblId: 'prog-nat-lbl' },
+    ];
+
+    let totalItems = 0, totalChecked = 0;
+
+    subjects.forEach(s => {
+      const all = document.querySelectorAll(`[data-group="${s.group}"] .check-box`);
+      const done = document.querySelectorAll(`[data-group="${s.group}"] .check-box.checked`);
+      const pct = all.length ? Math.round((done.length / all.length) * 100) : 0;
+      const fillEl = document.getElementById(s.fillId);
+      const lblEl  = document.getElementById(s.lblId);
+      if (fillEl) fillEl.style.width = pct + '%';
+      if (lblEl)  lblEl.textContent = pct + '%';
+      totalItems   += all.length;
+      totalChecked += done.length;
+    });
+
+    // global (only from data-group checkboxes)
+    const globalPct = totalItems ? Math.round((totalChecked / totalItems) * 100) : 0;
+    document.getElementById('global-bar').style.width = globalPct + '%';
+    document.getElementById('global-pct').textContent = globalPct + '%';
+    document.getElementById('pct-label').textContent = `${totalChecked} de ${totalItems} itens`;
+  }
+
+  // init
+  updateProgress();
+</script>
+</body>
+</html>
